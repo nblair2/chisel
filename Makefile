@@ -30,8 +30,8 @@ docker:
 	@docker build .
 
 dep: ## Get the dependencies
-	@go get -u github.com/goreleaser/goreleaser
-	@go get -u github.com/boumenot/gocover-cobertura
+	@go install github.com/goreleaser/goreleaser/v2@latest
+	@go install github.com/boumenot/gocover-cobertura@latest
 	@go get -v -d ./...
 	@go get -u all
 	@go mod tidy
