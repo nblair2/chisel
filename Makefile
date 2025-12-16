@@ -30,10 +30,9 @@ docker:
 	@docker build .
 
 dep: ## Get the dependencies
-	@go get -u github.com/goreleaser/goreleaser
-	@go get -u github.com/boumenot/gocover-cobertura
-	@go get -v -d ./...
-	@go get -u all
+	@go install github.com/goreleaser/goreleaser/v2@latest
+	@go install github.com/boumenot/gocover-cobertura@latest
+	@go mod download
 	@go mod tidy
 
 lint: ## Lint the files
